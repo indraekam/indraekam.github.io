@@ -1,0 +1,122 @@
+/* Skin: a game menu from the 2000s. Glossy buttons, thick rims, hard shadows, item slots.
+   Loaded after style.css and only changes the look. */
+:root {
+  --rim: #2d4f96; --deep: #1c356b; --panel: #fbfdff; --panel-2: #e4efff; --line: #a9c2ee;
+  --ink: #14213d; --soft: #43527a; --accent: #1f5fd0; --paper: #cfe6ff;
+  --lift: 0 6px 0 color-mix(in srgb, var(--deep) 45%, transparent), 0 18px 28px -16px rgba(20, 45, 110, .55);
+  --step-top: #ffffff; --step-front: #9dc2f5; --step-side: #5d86cc;
+  --game: "Fredoka", "Inter", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  --rim: #6f8fe0; --deep: #05070f; --panel: #16214a; --panel-2: #0f1838; --line: #34478a;
+  --ink: #f2f5ff; --soft: #b9c6ee; --accent: #8fbcff; --paper: #070b1c;
+  --lift: 0 6px 0 var(--deep), 0 18px 30px -14px rgba(0, 0, 0, .9);
+  --step-top: #5872c4; --step-front: #2b3d7d; --step-side: #1a2654;
+}
+body { background:
+  repeating-linear-gradient(45deg, rgba(255, 255, 255, .07) 0 14px, transparent 14px 28px) fixed,
+  linear-gradient(180deg, #8ecbff, var(--paper) 45%) fixed; }
+:root[data-theme="dark"] body { background:
+  radial-gradient(1.5px 1.5px at 20% 30%, #fff8, transparent) 0 0 / 230px 190px,
+  radial-gradient(1px 1px at 70% 60%, #fff6, transparent) 0 0 / 170px 210px,
+  linear-gradient(180deg, #1a2660, var(--paper) 55%) fixed; }
+h1, h2, h3, .brand, .button, .segmented button, .modules button, .stepper, .level-number, .info time, .pick, .bar nav a { font-family: var(--game); letter-spacing: 0; }
+h1, h2 { font-weight: 700; text-shadow: 0 3px 0 var(--panel); }
+
+/* Framed panels */
+.bar, .info, .level-card, .view { background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 3px solid var(--rim); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35), var(--lift); }
+.bar { border-radius: 18px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.bar nav a { border-radius: 8px; font-weight: 500; }
+
+/* Glossy buttons that sink when pressed */
+.button, .round, .theme, .zoom button, .segmented button[aria-selected="true"] {
+  --top: #6fb4ff; --bottom: #1557c4;
+  color: #fff; border: 2px solid var(--deep); text-shadow: 0 1px 2px rgba(0, 20, 70, .7);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .45) 0 48%, transparent 50%), linear-gradient(180deg, var(--top), var(--bottom));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 4px 0 var(--deep); }
+.button, .round, .theme { border-radius: 14px; }
+.button:hover { translate: 0 -2px; filter: brightness(1.07); }
+.button:active, .round:active, .theme:active { translate: 0 3px; scale: 1; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 0 var(--deep); }
+.button.quiet { --top: #ffd66b; --bottom: #e07b00; color: #3a2200; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); border-color: var(--deep); background: linear-gradient(180deg, rgba(255, 255, 255, .45) 0 48%, transparent 50%), linear-gradient(180deg, var(--top), var(--bottom)); }
+.button:not(.quiet):not(.open-work) { --top: #7fe07a; --bottom: #188a35; }
+
+.segmented { background: var(--panel-2); border: 3px solid var(--rim); border-radius: 18px; padding: 5px; gap: 4px; box-shadow: var(--lift); }
+.segmented button { border: 2px solid transparent; border-radius: 12px; }
+.thumb { display: none; }
+
+/* Level select */
+.stairs { counter-reset: level; }
+.stairs li { counter-increment: level; }
+.stairs .info { border-radius: 14px; padding-top: 1.1rem; }
+.info::before { content: counter(level); position: absolute; top: -.95rem; right: .6rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--deep); font: 700 .95rem var(--game); color: #4a2c00; background: radial-gradient(circle at 35% 28%, #fff3bd, #ffc62e 55%, #d98a00); box-shadow: 0 3px 0 var(--deep); }
+.stairs li.seen .info::before { color: #fff; background: radial-gradient(circle at 35% 28%, #b9f7c4, #22a84d 55%, #12742f); }
+.stairs li.now .info { background: linear-gradient(180deg, #3d86e8, #4a2fb8); }
+.stairs li.now .info::after { content: "You are here"; position: absolute; bottom: calc(100% + .9rem); left: 50%; translate: -50% 0; white-space: nowrap; font: 600 .82rem var(--game); color: #3a2200; background: #ffd34d; border: 2px solid var(--deep); border-radius: 10px; padding: .15rem .6rem; box-shadow: 0 3px 0 var(--deep); animation: hover-marker 1.4s ease-in-out infinite; }
+@keyframes hover-marker { 50% { transform: translateY(-6px); } }
+.pick { border: 0; background: none; padding: 0; font-weight: 600; font-size: inherit; line-height: inherit; color: inherit; text-align: left; cursor: pointer; }
+.pick::after { border-radius: 11px; }
+.info a { position: relative; z-index: 1; }
+.info:has(.pick:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.stairs li.selected .info, .stairs li.selected.now .info { border-color: #ffb400; box-shadow: 0 0 0 3px #ffb400, var(--lift); }
+.stairs li.now::after { background: linear-gradient(180deg, #7a63f0, #1b5fd0); }
+
+.level-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; max-width: 52rem; margin: 2rem auto 0; padding: 1rem; border-radius: 20px; text-align: center; }
+.level-card h3 { margin: 0; }
+.level-number { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.level-card ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .6rem; }
+.level-card li { padding: .25rem .8rem; border-radius: 8px; border: 2px solid var(--line); background: var(--panel); font-size: .88rem; font-weight: 600; }
+.round { width: 2.75rem; height: 2.75rem; cursor: pointer; display: grid; place-items: center; }
+.round svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.open-work { margin-top: .9rem; cursor: pointer; font: 600 1rem var(--game); padding: .5rem 1.3rem; }
+
+/* Jelly icons, one colour per slot */
+.icon3d { --c1: #7cc4ff; --c2: #1b62d6; --c3: #0f3a86; position: relative; border: 2px solid var(--c3);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55) 0 45%, transparent 47%), linear-gradient(160deg, var(--c1), var(--c2));
+  box-shadow: inset 0 -3px 5px rgba(0, 0, 0, .25), 0 5px 0 var(--c3), 0 10px 14px -6px rgba(0, 0, 0, .45); }
+.modules button:nth-child(5n+2) .icon3d { --c1: #8ff0a0; --c2: #149447; --c3: #0a5a2a; }
+.modules button:nth-child(5n+3) .icon3d { --c1: #ffd978; --c2: #e07a00; --c3: #8a4700; }
+.modules button:nth-child(5n+4) .icon3d { --c1: #ff9fc4; --c2: #d02f78; --c3: #82134a; }
+.modules button:nth-child(5n+5) .icon3d { --c1: #c9adff; --c2: #6b3fd6; --c3: #3d2088; }
+.emblem { border-radius: 10px; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 16%, transparent) 0 9deg, transparent 9deg 18deg), var(--panel-2); }
+.emblem .icon3d { border-width: 3px; box-shadow: inset 0 -8px 10px rgba(0, 0, 0, .25), 0 12px 0 var(--c3), 0 30px 36px -14px rgba(0, 0, 0, .55); }
+
+/* Modules are item slots: all visible at once, no scrolling to find one */
+.js .explorer { grid-template-columns: 21rem minmax(0, 1fr); }
+.explorer .modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; overflow: visible; padding: 0; align-content: start; }
+.explorer .modules button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .65rem; width: auto; min-height: 6.6rem; padding: .7rem .25rem .5rem; text-align: center; font-size: .8rem; font-weight: 500; line-height: 1.2; color: var(--ink); border: 3px solid var(--line); border-radius: 14px; background: var(--panel-2); box-shadow: inset 0 3px 8px rgba(20, 45, 110, .22); }
+.explorer .modules button:hover { border-color: var(--rim); }
+.explorer .modules button[aria-pressed="true"] { border-color: #ffb400; background: var(--panel); box-shadow: 0 0 0 3px #ffb400, var(--lift); }
+.explorer .modules button:active { scale: .95; }
+.modules button.seen::after { content: "✓"; position: absolute; top: -.4rem; right: -.4rem; width: 1.35rem; height: 1.35rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff; background: #17913f; color: #fff; font: 700 .75rem var(--font); box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+
+/* Each view is a window with a title bar */
+.view { display: flex; flex-direction: column; border-radius: 16px; padding: 0 .6rem .7rem; overflow: hidden; }
+.view .text { display: contents; }
+.view h3 { order: -1; margin: 0 -.6rem .6rem; padding: .5rem 1rem; font-size: 1.15rem; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0, 20, 70, .7); background: linear-gradient(180deg, rgba(255, 255, 255, .35) 0 48%, transparent 50%), linear-gradient(180deg, #5a9df0, #1c4fae); border-bottom: 3px solid var(--rim); }
+.view p { padding: .8rem .4rem 0; }
+.view figure, .view .emblem { border: 3px solid var(--line); border-radius: 10px; }
+
+.stepper { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: .25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.views { touch-action: pan-y; }
+
+@media (max-width: 860px) {
+  .js .explorer { grid-template-columns: minmax(0, 1fr); }
+  .explorer .modules { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
+}
+@media (max-width: 760px) {
+  .level-card { padding: .8rem; gap: .5rem; }
+  .level-card .body { grid-column: 1 / -1; grid-row: 1; }
+  .level-card .previous { grid-column: 1; grid-row: 2; }
+  .level-card .next { grid-column: 3; grid-row: 2; }
+  .explorer .modules { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+  .explorer .modules button { min-height: 6rem; font-size: .74rem; }
+  .stairs li.now .info::after { left: auto; right: 2.8rem; translate: none; bottom: auto; top: -.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .round, .button { transition: none; }
+  .stairs li.now .info::after { animation: none; }
+}
+h1 { max-width: 20ch; font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+.stack-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.stack-chips li { padding: .3rem .9rem; border-radius: 8px; border: 2px solid var(--line); background: var(--panel); font-weight: 600; }
+@media (max-width: 760px) { .segmented button:last-child:nth-of-type(odd) { grid-column: 1 / -1; } }

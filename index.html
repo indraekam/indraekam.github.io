@@ -1,43 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Web | Portofolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indra Eka Mandriana, Software Engineer and AI Engineer</title>
+<meta name="description" content="Full Stack Developer at Hyper Optimum, previously AI engineering at Velogo. 5 years in software and AI.">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" href="assets/img/photo.webp">
+<script>
+  // Set the theme before the first paint.
+  (() => {
+    let saved;
+    try { saved = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/game.css">
+<link rel="stylesheet" href="assets/css/research.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="assets/js/game.js"></script>
+<script defer src="assets/js/main.js"></script>
 </head>
 <body>
-    <div class="container">
-        <div class="sidebar">
-            <nav>
-                <ul>
-                    <li><a href="">About</a></li>
-                    <li><a href="">Portofolio</a></li>
-                    <li><a href="">Blog</a></li>
-                    <li><a href="">Contact</a></li>   
-                </ul>
-            </nav>
+<!-- Icon set, drawn for this site -->
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l9-11h-6z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.5 1.6A3.3 3.3 0 0 0 7 18z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-learn" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 11.5V16c3 2.500 7 2.500 10 0v-4.500M21 9v6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-6 12-6 12 0M16 5a3.500 3.500 0 0 1 0 6.500M18 15c2 .8 3 2.400 3 5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 17v-5l2-6h12l2 6v5zM4 12h16"/><path d="M7 17v2M17 17v2M7.500 14.500h.1M16.500 14.500h.1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 5 6 13 0 18-6-5-6-13 0-18z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 5 4 8 7 9 3-1 7-4 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-clinic" viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 15h4M15 10a4 4 0 0 1 0 5M17.500 9a7 7 0 0 1 0 7"/></symbol>
+  <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="10" cy="18" r="2.500"/><path d="m8.500 6.500 7 2M7 8.500l2 7M16.500 11l-5 5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-6 1 3 3 0 0 0-1 5 3.500 3.500 0 0 0 2 6 3 3 0 0 0 5 1zM12 5a3 3 0 0 1 6 1 3 3 0 0 1 1 5 3.500 3.500 0 0 1-2 6 3 3 0 0 1-5 1z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h8a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h8"/></symbol>
+</svg>
+
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="bar">
+  <a class="brand" href="#">Indra Eka Mandriana</a>
+  <nav aria-label="Sections">
+    <a href="#path">Path</a>
+    <a href="#work">Work</a>
+    <a href="#research">AI Research</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark mode">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="intro">
+      <img class="portrait" src="assets/img/photo.webp" alt="Portrait of Indra Eka Mandriana" width="96" height="96">
+      <h1>Full Stack Developer at Hyper Optimum</h1>
+      <p class="lead">I’m Indra, a Software and AI Engineer with 5&nbsp;years in software and AI. Before this I built AI agents at Velogo. I design systems from architecture to production.</p>
+      <p class="actions">
+        <a class="button" href="#work">See my work</a>
+        <a class="button quiet" href="mailto:indraeka.mandriana31@gmail.com">Email me</a>
+      </p>
+    </div>
+
+    <div id="path" class="path">
+      <h2 class="sr">My path so far</h2>
+      <ol class="stairs">
+        <li style="--step:1" data-skills="Algorithms, Genetic algorithms, Fuzzy logic"><div class="info"><time>2013 to 2017</time><b>Computer Science</b><span>Brawijaya University. <a href="https://repository.ub.ac.id/id/eprint/892/">Thesis on AI optimisation</a></span></div></li>
+        <li style="--step:2" data-skills="PHP CodeIgniter, Databases"><div class="info"><time>2016</time><b>Web Developer</b><span>BPKP South Kalimantan. Attendance and leave system.</span></div></li>
+        <li style="--step:3" data-skills="Leadership, Marketing, Underwriting, Claims"><div class="info"><time>2018 to 2020</time><b>Management Trainee</b><span>Bess Central Insurance. Where I learned to manage.</span></div></li>
+        <li style="--step:4" data-skills="Team leadership, React, Express, MySQL"><div class="info"><time>2019</time><b>Project Manager</b><span>Job and workload analysis (Anjab ABK) for Pasuruan Regency.</span></div></li>
+        <li style="--step:5" data-skills="Machine learning, Computer vision, NLP, Mentoring"><div class="info"><time>2022 to 2025</time><b>ML Tutor</b><span>Konsul Informatika. Machine learning to deployment.</span></div></li>
+        <li style="--step:6" data-skills="LangGraph, Deep Agents, FastAPI, Next.js, Google Cloud" data-tab="tab-ve"><div class="info"><time>2025 to 2026</time><b>Velogo</b><span>AI agents with CRM, ERP and finance.</span></div></li>
+        <li style="--step:7" class="now" data-skills="TypeScript, React, Node.js, Kotlin, AWS" data-tab="tab-ho"><div class="info"><time>2026 to now</time><b>Hyper Optimum</b><span>Full stack, remote.</span></div></li>
+      </ol>
+      <div class="level-card" hidden aria-live="polite">
+        <button type="button" class="round previous" aria-label="Previous level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="body">
+          <p class="level-number"></p>
+          <h3></h3>
+          <ul aria-label="Skills used at this level"></ul>
+          <button type="button" class="button open-work">See the work</button>
         </div>
-        <main class="content">
-              <section class="hero">
-                  <img src="programmer.png" alt="">
-              <div class="hero-content">
-                  <h1>Profesi</h1><br></h2>Junior Content Writer </h2><br><br>   
-<p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos, aperiam dolore assumenda velit repellendus recusandae magni consectetur mollitia facere incidunt inventore perspiciatis  debitis doloribus ullam minima culpa voluptatem. Repellendus, option.</p>
-<a href="" class="action-btn">Profile Saya</a>
-              </div>
-                </section>
+        <button type="button" class="round next" aria-label="Next level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Products I’ve built</h2>
+    <div class="segmented" role="tablist" aria-label="Choose a workplace or product">
+      <span class="thumb" aria-hidden="true"></span>
+      <button role="tab" id="tab-ve" aria-controls="pane-ve">Velogo</button>
+      <button role="tab" id="tab-nest" aria-controls="pane-nest">NestLabs ID</button>
+      <button role="tab" id="tab-ho" aria-controls="pane-ho">Hyper Optimum</button>
+    </div>
+
+    <!-- Each .view is one module: the script turns its icon and heading into a button. -->
+    <div class="pane" role="tabpanel" id="pane-ve" aria-labelledby="tab-ve">
+      <p class="context">Full Stack Engineer, October 2025 to August 2026. Veflow runs 38 AI agents across 13 business customers. Screens show invented data and sample chats.</p>
+      <div class="explorer">
+        <div class="views">
+          <article class="view" data-icon="chat"><figure><img src="assets/img/velogo/veflow-assistant.webp" alt="Assistant answering with a sales pipeline chart" width="1440" height="900" loading="lazy"></figure><div class="text"><h3>AI assistant</h3><p>Ask a business question and get a chart, the tools used and a next step. I built large parts of it with LangGraph and Deep Agents.</p></div></article>
+          <article class="view" data-icon="shield"><figure><img src="assets/img/velogo/veflow-assistant-approval.webp" alt="Assistant asking for approval of a purchase request" width="1440" height="900" loading="lazy"></figure><div class="text"><h3>Human approval</h3><p>The agent drafts a purchase request and waits. Nothing is submitted until a person approves it.</p></div></article>
+          <article class="view" data-icon="brain"><figure><img src="assets/img/velogo/veflow-agent-studio.webp" alt="AI agent studio configuration" width="1440" height="900" loading="lazy"></figure><div class="text"><h3>Agent studio</h3><p>Set an agent’s instructions, knowledge bases and tools, then test it. I delivered features here.</p></div></article>
+          <article class="view" data-icon="people"><figure><img src="assets/img/velogo/veflow-crm.webp" alt="CRM pipeline board" width="1440" height="900" loading="lazy"></figure><div class="text"><h3>CRM pipeline</h3><p>Leads by stage, the data the background agents watch.</p></div></article>
+          <article class="view" data-icon="doc"><figure><img src="assets/img/velogo/veflow-inventory.webp" alt="Inventory stock monitor" width="1440" height="900" loading="lazy"></figure><div class="text"><h3>Inventory</h3><p>Stock by warehouse with low-stock and expiry signals, part of the ERP modules I developed.</p></div></article>
+          <article class="view" data-icon="chart"><figure><img class="light-only" src="assets/img/veflow-1.webp" alt="Veflow dashboard" width="1440" height="900" loading="lazy"><img class="dark-only" src="assets/img/veflow-2.webp" alt="Veflow dashboard in dark mode" width="1440" height="900" loading="lazy"></figure><div class="text"><h3>Dashboard</h3><p>Agents, pipeline, orders and tasks in one place, next to the finance and accounting modules I developed.</p></div></article>
+          <article class="view" data-icon="bolt"><div class="text"><h3>Proactive agents</h3><p>Background agents watch CRM, purchasing and inventory, then follow up by chat, WhatsApp and Telegram.</p></div></article>
+          <article class="view" data-icon="home"><figure><img src="assets/img/velogo/velogoai-assistant.webp" alt="Velogo AI property search chat" width="1440" height="900" loading="lazy"></figure><div class="text"><h3>Velogo AI search</h3><p>A second Velogo product: an assistant for property agencies. My part was its sign-up and login screens.</p></div></article>
+          <article class="view" data-icon="map"><figure><img src="assets/img/velogo/velogoai-listings.webp" alt="Velogo AI property listings grid" width="1440" height="900" loading="lazy"></figure><div class="text"><h3>Velogo AI listings</h3><p>Agencies manage their properties here. Built by the Velogo team.</p></div></article>
+          <article class="view" data-icon="cloud"><div class="text"><h3>Delivery</h3><p>GitHub Actions for tests, releases, container images and deployment to Google Cloud.</p></div></article>
         </div>
-        <div class="footer">
-            <footer>
-            <ul>
-                <li><img src="instagram.png" alt=""><p>Instagram</p></a></li>
-                <li><img src="facebook.png" alt=""><p>Facebook</p></a></li>
-                <li><img src="twitter.png" alt=""><p>Twitter</p></a></li>
-                <li><img src="telegram.png" alt=""><p>Telegram</p></a></li>
-            </ul>
-            </footer>
+      </div>
+    </div>
+
+    <div class="pane" role="tabpanel" id="pane-nest" aria-labelledby="tab-nest">
+      <p class="context">My own product for physiotherapy clinics, used in 11 Indonesian cities by 14 clinics and partners.</p>
+      <div class="explorer">
+        <div class="views">
+          <article class="view" data-icon="clinic">
+            <figure><img src="assets/img/nestclinic-dashboard.webp" alt="NestClinic dashboard on demo data" width="1147" height="717" loading="lazy"></figure>
+            <div class="text"><h3>NestClinic</h3><p>Scheduling, therapy packages, cash book and payroll. I co-develop it. <a href="https://apps.nestlabsid.com">Open the login portal</a></p></div></article>
+          <article class="view" data-icon="doc"><div class="text"><h3>NestEMR</h3><p>Medical records with AI that suggests diagnosis codes, interventions and home programs from similar past cases and the clinic’s own list, with reasons. The therapist decides. I’m its main developer. <a href="https://nestlabsid.com">Visit the website</a></p></div></article>
+          <article class="view" data-icon="card">
+            <figure><img src="assets/img/nestattend.webp" alt="Attendance recap on demo data" width="1147" height="717" loading="lazy"></figure>
+            <div class="text"><h3>NestAttend</h3><p>Staff tap an RFID card and the clinic gets a daily record and a recap per person.</p></div></article>
         </div>
-    </div>    
+      </div>
+    </div>
+
+    <div class="pane" role="tabpanel" id="pane-ho" aria-labelledby="tab-ho">
+      <p class="context">Full Stack Developer since August 2026, remote for a South African company.</p>
+      <ul class="stack-chips"><li>TypeScript</li><li>React</li><li>Node.js</li><li>MySQL</li><li>Kotlin</li><li>AWS</li></ul>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>AI Research</h2>
+    <ul class="research">
+      <li><a href="https://github.com/indraekam/RAG_AppChatWithPDF_AWSbedrock">
+        <svg class="scene" viewBox="0 0 240 124" aria-hidden="true"><g class="bob" style="--d:0s"><path class="o white" d="M18 34h34l10 10v44h-44z"/><path class="o" fill="none" d="M52 34v10h10"/><path class="ink" d="M26 54h28M26 64h28M26 74h18"/></g><path class="flow" d="M68 64h34"/><circle class="o gold pulse" style="--d:0.00s" cx="112" cy="46" r="5"/><circle class="o gold pulse" style="--d:0.18s" cx="126" cy="62" r="5"/><circle class="o gold pulse" style="--d:0.36s" cx="112" cy="80" r="5"/><circle class="o gold pulse" style="--d:0.54s" cx="134" cy="84" r="5"/><circle class="o gold pulse" style="--d:0.72s" cx="130" cy="40" r="5"/><path class="flow" d="M142 62h24"/><g class="bob" style="--d:.6s"><path class="o blue" d="M170 36h52a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8h-30l-14 12v-12h-8a8 8 0 0 1-8-8V44a8 8 0 0 1 8-8z"/><circle class="white blink" style="--d:0.0s" cx="182" cy="59" r="4.5"/><circle class="white blink" style="--d:0.2s" cx="198" cy="59" r="4.5"/><circle class="white blink" style="--d:0.4s" cx="214" cy="59" r="4.5"/></g></svg>
+        <span class="about"><b>RAG chat with PDF</b><span>Ask a document questions and get answers from its pages.</span><em>AWS Bedrock, LangChain, FAISS</em></span></a></li>
+      <li><a href="https://github.com/indraekam/BlogGenerator_AWSbedrock">
+        <svg class="scene" viewBox="0 0 240 124" aria-hidden="true"><g class="bob"><rect class="o white" x="14" y="46" width="52" height="34" rx="8"/><path class="ink" d="M24 58h30M24 68h16"/></g><path class="flow" d="M70 63h22"/><g><circle class="o gold" cx="120" cy="63" r="26"/><path class="o white" d="M124 46l-18 22h13l-4 14 18-22h-13z"/></g><path class="flow" d="M150 63h22"/><g class="bob" style="--d:.5s"><rect class="o white" x="176" y="28" width="50" height="70" rx="6"/><rect class="bar-type" style="--d:0.00s" x="184" y="40" width="26" height="5" rx="2.5"/><rect class="bar-type" style="--d:0.35s" x="184" y="51" width="34" height="5" rx="2.5"/><rect class="bar-type" style="--d:0.70s" x="184" y="62" width="34" height="5" rx="2.5"/><rect class="bar-type" style="--d:1.05s" x="184" y="73" width="26" height="5" rx="2.5"/><rect class="bar-type" style="--d:1.40s" x="184" y="84" width="34" height="5" rx="2.5"/></g></svg>
+        <span class="about"><b>Serverless blog generator</b><span>A topic goes in, a finished post is stored.</span><em>AWS Lambda, Llama&nbsp;3, S3</em></span></a></li>
+      <li><a href="https://github.com/indraekam/Classification_EmotionRecognation_EEGandGCN">
+        <svg class="scene" viewBox="0 0 240 124" aria-hidden="true"><path class="o white" d="M96 10c-34 0-58 24-58 54 0 14 6 24 14 32v22h50v-12h20c10 0 14-6 14-14v-14l12-4-14-24C130 26 116 10 96 10z"/><path class="link" d="M70 40L96 28"/><path class="link" d="M96 28L122 44"/><path class="link" d="M70 40L92 60"/><path class="link" d="M96 28L92 60"/><path class="link" d="M122 44L92 60"/><path class="link" d="M92 60L66 72"/><path class="link" d="M92 60L118 76"/><path class="link" d="M66 72L98 92"/><path class="link" d="M118 76L98 92"/><path class="link" d="M70 40L66 72"/><path class="link" d="M122 44L118 76"/><circle class="o pink pulse" style="--d:0.00s" cx="70" cy="40" r="5.5"/><circle class="o pink pulse" style="--d:0.18s" cx="96" cy="28" r="5.5"/><circle class="o pink pulse" style="--d:0.36s" cx="122" cy="44" r="5.5"/><circle class="o pink pulse" style="--d:0.54s" cx="92" cy="60" r="5.5"/><circle class="o pink pulse" style="--d:0.72s" cx="66" cy="72" r="5.5"/><circle class="o pink pulse" style="--d:0.90s" cx="118" cy="76" r="5.5"/><circle class="o pink pulse" style="--d:1.08s" cx="98" cy="92" r="5.5"/><path class="wave" d="M150 40h12l6-16 10 30 8-22 6 8h34"/><path class="wave two" d="M150 68h18l6 14 9-26 8 20 6-8h29"/><path class="wave three" d="M150 98h8l8-10 9 18 9-14 8 6h34"/></svg>
+        <span class="about"><b>EEG emotion recognition</b><span>Brain signals read as a graph of electrodes.</span><em>Graph convolutional network</em></span></a></li>
+      <li><a href="https://github.com/indraekam/Classification_TransportationModeClassification">
+        <svg class="scene" viewBox="0 0 240 124" aria-hidden="true"><path class="road" d="M18 100C60 100 56 40 108 44s48 56 90 44 20-52 26-60"/><path class="lane flow" d="M18 100C60 100 56 40 108 44s48 56 90 44 20-52 26-60"/><path class="o pink" d="M224 8a13 13 0 0 1 13 13c0 10-13 22-13 22s-13-12-13-22a13 13 0 0 1 13-13z"/><circle class="white" cx="224" cy="21" r="4.5"/><g class="drive"><path class="o blue" d="M-18-4l6-12h20l8 12h4v10h-40V-4z"/><circle class="o white" cx="-10" cy="7" r="5"/><circle class="o white" cx="12" cy="7" r="5"/></g><g class="bob"><rect class="o gold" x="22" y="18" width="50" height="24" rx="12"/><path class="ink" d="M34 30h26"/><circle class="o white blink" cx="60" cy="30" r="5"/></g></svg>
+        <span class="about"><b>Transport mode prediction</b><span>Guess how someone is travelling.</span><em>Random Forest on speed and location</em></span></a></li>
+      <li><a href="https://github.com/indraekam/Prediction_LoanPrediction">
+        <svg class="scene" viewBox="0 0 240 124" aria-hidden="true"><rect class="o blue grow" style="--d:0.0s" x="20" y="70" width="18" height="30" rx="4"/><rect class="o blue grow" style="--d:0.2s" x="46" y="54" width="18" height="46" rx="4"/><rect class="o blue grow" style="--d:0.4s" x="72" y="38" width="18" height="62" rx="4"/><rect class="o green grow" style="--d:0.6s" x="98" y="20" width="18" height="80" rx="4"/><path class="ink" d="M14 106h112"/><g class="bob"><rect class="o white" x="140" y="24" width="82" height="82" rx="10"/><path class="ink" d="M154 42h54M154 54h40"/><circle class="o green stamp" cx="181" cy="80" r="17"/><path class="tick stamp" d="M173 80l6 6 11-12"/></g></svg>
+        <span class="about"><b>Loan approval prediction</b><span>Score an application and show the decision.</span><em>XGBoost and Streamlit</em></span></a></li>
+      <li><a href="https://github.com/indraekam/MyPortofolio/blob/main/all-ml-projects.md">
+        <svg class="scene" viewBox="0 0 240 124" aria-hidden="true"><path class="flow" d="M30 84L62 42"/><path class="flow" d="M62 42L100 70"/><path class="flow" d="M100 70L128 30"/><path class="flow" d="M128 30L188 46"/><path class="flow" d="M100 70L160 82"/><path class="flow" d="M160 82L188 46"/><path class="flow" d="M160 82L214 92"/><path class="flow" d="M100 70L96 104"/><path class="flow" d="M96 104L30 84"/><circle class="o gold pulse" style="--d:0.0s" cx="30" cy="84" r="11"/><circle class="o pink pulse" style="--d:0.2s" cx="62" cy="42" r="8"/><circle class="o blue pulse" style="--d:0.4s" cx="100" cy="70" r="8"/><circle class="o green pulse" style="--d:0.6s" cx="128" cy="30" r="11"/><circle class="o gold pulse" style="--d:0.8s" cx="160" cy="82" r="8"/><circle class="o pink pulse" style="--d:1.0s" cx="188" cy="46" r="8"/><circle class="o blue pulse" style="--d:1.2s" cx="214" cy="92" r="11"/><circle class="o green pulse" style="--d:1.4s" cx="96" cy="104" r="8"/></svg>
+        <span class="about"><b>All ML projects</b><span>The full list, including projects I mentored.</span><em>Machine learning, vision and language</em></span></a></li>
+    </ul>
+  </section>
+
+  <section id="stack">
+    <h2>Full stack, screen to cloud</h2>
+    <ol class="layers">
+        <li class="blue"><b>Screens</b><ul><li>React</li><li>Next.js</li><li>Vue</li><li>Tailwind CSS</li><li>Jetpack Compose</li></ul></li>
+        <li class="green"><b>APIs</b><ul><li>FastAPI</li><li>Node.js</li><li>Express</li><li>tRPC</li></ul></li>
+        <li class="purple"><b>AI</b><ul><li>LangGraph</li><li>LangChain</li><li>Deep Agents</li><li>RAG</li><li>AWS Bedrock</li></ul></li>
+        <li class="gold"><b>Data</b><ul><li>PostgreSQL</li><li>MySQL</li><li>Redis</li></ul></li>
+        <li class="pink"><b>Delivery</b><ul><li>Docker</li><li>Nginx</li><li>GitHub Actions</li><li>Prometheus</li><li>Grafana</li></ul></li>
+    </ol>
+    <ul class="clouds">
+        <li><svg class="scene rack" viewBox="0 0 240 92" aria-hidden="true"><path class="o white" d="M62 70a24 24 0 0 1-2-48 34 34 0 0 1 64-8 28 28 0 0 1 46 16 21 21 0 0 1-4 40z"/><rect class="o blue" x="84" y="34" width="66" height="10" rx="3"/><circle class="lamp blink" style="--d:0.00s" cx="142" cy="39" r="2.6"/><rect class="o blue" x="84" y="47" width="66" height="10" rx="3"/><circle class="lamp blink" style="--d:0.25s" cx="142" cy="52" r="2.6"/><rect class="o blue" x="84" y="60" width="66" height="10" rx="3"/><circle class="lamp blink" style="--d:0.50s" cx="142" cy="65" r="2.6"/><path class="flow" d="M172 62h36v20M58 62H32v20"/></svg><h3>Oracle Cloud</h3><p class="where">NestLabs ID, my product</p><p>One server runs every service with Docker Compose and Nginx behind Cloudflare. Releases deploy on merge, with health checks, rollback and daily backups.</p></li>
+        <li><svg class="scene rack" viewBox="0 0 240 92" aria-hidden="true"><path class="o white" d="M62 70a24 24 0 0 1-2-48 34 34 0 0 1 64-8 28 28 0 0 1 46 16 21 21 0 0 1-4 40z"/><rect class="o blue" x="84" y="34" width="66" height="10" rx="3"/><circle class="lamp blink" style="--d:0.00s" cx="142" cy="39" r="2.6"/><rect class="o blue" x="84" y="47" width="66" height="10" rx="3"/><circle class="lamp blink" style="--d:0.25s" cx="142" cy="52" r="2.6"/><rect class="o blue" x="84" y="60" width="66" height="10" rx="3"/><circle class="lamp blink" style="--d:0.50s" cx="142" cy="65" r="2.6"/><path class="flow" d="M172 62h36v20M58 62H32v20"/></svg><h3>Google Cloud</h3><p class="where">Veflow at Velogo</p><p>Virtual machine and Cloud Storage. GitHub Actions runs tests, releases, container images and deployment.</p></li>
+        <li><svg class="scene rack" viewBox="0 0 240 92" aria-hidden="true"><path class="o white" d="M62 70a24 24 0 0 1-2-48 34 34 0 0 1 64-8 28 28 0 0 1 46 16 21 21 0 0 1-4 40z"/><rect class="o blue" x="84" y="34" width="66" height="10" rx="3"/><circle class="lamp blink" style="--d:0.00s" cx="142" cy="39" r="2.6"/><rect class="o blue" x="84" y="47" width="66" height="10" rx="3"/><circle class="lamp blink" style="--d:0.25s" cx="142" cy="52" r="2.6"/><rect class="o blue" x="84" y="60" width="66" height="10" rx="3"/><circle class="lamp blink" style="--d:0.50s" cx="142" cy="65" r="2.6"/><path class="flow" d="M172 62h36v20M58 62H32v20"/></svg><h3>AWS</h3><p class="where">Hyper Optimum</p><p>CloudFormation, EC2 auto scaling, RDS, S3, CloudFront and SQS.</p></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Let’s build something</h2>
+    <p>I start from the official documentation, and when there is no ready answer, I research it.</p>
+    <p class="actions">
+      <a class="button" href="mailto:indraeka.mandriana31@gmail.com">Email me</a>
+      <a class="button quiet" href="https://linkedin.com/in/indra-eka-mandriana">LinkedIn</a>
+      <a class="button quiet" href="https://github.com/indraekam">GitHub</a>
+    </p>
+  </section>
+</main>
+
+<dialog class="zoom" aria-label="Enlarged screenshot">
+  <form method="dialog"><button aria-label="Close">Close</button></form>
+  <img alt="" width="1440" height="900">
+</dialog>
 </body>
 </html>
